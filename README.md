@@ -199,24 +199,6 @@ go build
 ./stringAnalyser
 ```
 
-### Tests
-No formal tests yet. You can validate endpoints using curl examples above or import into Postman.
-
-## Deployment
-Any platform that can run a Go binary is supported (Heroku, Railway, Fly.io, AWS, etc.). A Dockerfile is not provided; to containerize:
-
-```dockerfile
-# Example minimal Dockerfile
-FROM golang:1.22-alpine AS build
-WORKDIR /app
-COPY . .
-RUN go build -o /stringanalyser
-
-FROM alpine:3.19
-COPY --from=build /stringanalyser /stringanalyser
-EXPOSE 8080
-CMD ["/stringanalyser"]
-```
 
 ## Repository Contents
 - `main.go` – API implementation
@@ -225,10 +207,3 @@ CMD ["/stringanalyser"]
 - `IMPROVEMENTS.md` – list of significant fixes
 - `NLP_IMPLEMENTATION.md` – regex-based NLP details
 - `QUICK_START.md` – quick testing guide
-
-## Roadmap / Nice-to-haves
-- Persistence layer (PostgreSQL / SQLite) with migrations
-- OpenAPI/Swagger spec and generated docs
-- Comprehensive unit/integration tests
-- CORS/middleware and structured logging
-- Graceful shutdown and configuration via env vars
